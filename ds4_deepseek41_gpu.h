@@ -213,6 +213,18 @@ int ds4_gpu_dsv41_projection_rows(ds4_gpu_tensor *out,
                                  uint64_t weight_offset, uint32_t width,
                                  uint32_t outputs, uint32_t rows,
                                  const ds4_gpu_tensor *in);
+/* Same exact-row F16 arithmetic, but with float offsets/strides between
+ * activation (or output) rows for row-major grouped layouts such as the
+ * DSpark draft attention-output groups. Output is unrounded F32; round
+ * afterwards with ds4_gpu_dsv41_quantize. */
+int ds4_gpu_dsv41_projection_rows_strided(
+                                 ds4_gpu_tensor *out,
+                                 const void *model_map, uint64_t model_size,
+                                 uint64_t weight_offset, uint32_t width,
+                                 uint32_t outputs, uint32_t rows,
+                                 const ds4_gpu_tensor *in,
+                                 uint64_t in_offset, uint64_t in_row_stride,
+                                 uint64_t out_offset, uint64_t out_row_stride);
 /* The HC mixer projection of one row with its norm fused (0: not fused). */
 int ds4_gpu_dsv41_hc_project(ds4_gpu_tensor *mix, const ds4_gpu_tensor *residual,
                              const void *model_map, uint64_t model_size, uint64_t fn_offset,
